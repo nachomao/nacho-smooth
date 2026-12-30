@@ -1,4 +1,5 @@
-<p align="center"><img src="docs/images/banner.webp" width="100%" alt="The bar over three wallpapers: its glass takes their colours while the pill shows music, a message and the volume"></p>
+<p align="center"><img src="docs/images/banner.webp" width="100%" alt="Maintainer's desktop with Nacho Smooth: unified bottom Dock in Full liquid full-pane refraction"></p>
+<p align="center"><sub>Maintainer's desktop with the unified bottom Dock in <strong>Full liquid</strong> full-pane refraction (captured via a temporary capture mode; normal Full liquid stays hidden from screenshots and screen recordings).</sub></p>
 <h1 align="center">Nacho Smooth</h1>
 <p align="center">A Windows 11 shell: a floating bar of glass islands, plus a central pill that expands into whatever you need.</p>
 <p align="center"><a href="https://github.com/nachomao/nacho-smooth/releases/latest">Download</a> · <a href="#original-work--attribution">Original Smooth</a> · <a href="CHANGELOG.md">What's new</a></p>
@@ -13,11 +14,15 @@ English | [简体中文](README.zh-CN.md)
 > **Nacho Smooth** is a fork of **Smooth**, originally created by **fursonek** ([https://github.com/fursonek/smooth](https://github.com/fursonek/smooth)), based on upstream baseline **v0.7.1**, and licensed under **GPL-3.0-only** (see [LICENSE](LICENSE)).  
 > Modifications in this fork are maintained by **Nacho** and began on **2026-12-30**. This project is independent and is not affiliated with or endorsed by fursonek (the original author) or Microsoft.
 
-![Dark theme: quick settings, home panel and Start above the bar](docs/images/dark.jpg)
+![Dark theme: Start menu expanded above the unified Dock in Half liquid mode](docs/images/dark.jpg)
+
+<p align="center"><sub>Dark theme: Start menu expanded above the unified Dock (<strong>Half liquid</strong> — blurred centre with liquid-refracted edges).</sub></p>
 
 Nacho Smooth replaces the taskbar, Start menu, Alt+Tab, and quick settings. It is a single native Rust executable rendered directly through the Windows compositor—no browser engine, no background service, and no account required.
 
 > **Status: 0.7 (early release).** It works day to day and takes care not to strand your taskbar, but it is still young and has rough edges. Run `nacho-smooth --try` to test it alongside the regular Windows taskbar without changing anything.
+
+*Screenshots note: all screenshots in this README were captured on the maintainer's PC (AMD Ryzen 9 7940H, NVIDIA GeForce RTX 4060 Laptop GPU, 16 GB RAM, 2560×1440@165Hz, Windows 11 Pro for Workstations). Each image is labelled with its actual liquid mode (**Half liquid** or **Full liquid**); Full liquid screenshots were taken using a temporary capture mode, since normal Full liquid mode does not appear in screenshots or screen recordings.*
 
 ## What it does
 
@@ -37,7 +42,16 @@ Hover over a media player on the bar to play, pause, or skip tracks right from i
 
 **Screenshots** fly into the pill and linger for a few seconds. Drag one directly into a chat or folder, or hover for a closer look and mark it up. Ignore it and it dismisses itself while staying available in your history. Completed downloads can appear in the pill the same way if you enable it under *Settings → Notifications*.
 
-![The clipboard list and a screenshot in the pill](docs/images/clipboard.jpg)
+**Glass and liquid modes.** Frosted glass is the default finish; switching to **Liquid** gives every surface thick-glass edges that bend whatever sits behind them like the bevelled edge of a slab of glass. Under *Settings → Appearance → Glass*, when *Glass style* is set to **Liquid** and *Background* is set to **Live**, two independent live-refraction toggles appear:
+
+- **Half liquid** (*"Blurred centre with liquid edges; supports screenshot capture"*): keeps a blurred live background in the middle while refracting live surroundings along the edges. Nacho Smooth stays visible in screenshots and screen recordings.
+- **Full liquid** (*"Full-pane liquid refraction; does not support screenshot capture"*): refracts the live desktop across the entire pane, at the trade-off that Nacho Smooth does not appear in screenshots or screen recordings.
+
+The two modes are mutually exclusive—turning one on switches the other off—and you can leave both off.
+
+![Settings → Appearance page showing the Half liquid (on) and Full liquid (off) toggles in Half liquid mode](docs/images/settings.jpg)
+
+<p align="center"><sub><em>Settings → Appearance</em>: <strong>Half liquid</strong> on and <strong>Full liquid</strong> off (shown in <strong>Half liquid</strong> mode).</sub></p>
 
 **Start and search** open with the Windows key: installed apps, Steam games, desktop shortcuts, settings, Windows tools like Device Manager, local files, calculations (including dates like `today + 90`), quick commands (`timer 10`, `yt lo-fi`, `gh rust`), and web search. Right-click an app to pin it, run it as administrator, open its file location, or uninstall it. Search forgives typos—and even Russian typed on an English keyboard layout or vice versa—and prioritizes results you previously picked for the same query. Drag pinned apps to reorder them, or drop one onto another to create a folder. Below your pins sits the full app list, either as a tile grid or an alphabetical list. Start can open from the pill, its own button, or the center of the screen, and web searches use whichever search engine or custom URL you prefer.
 
@@ -55,14 +69,9 @@ Hover over a media player on the bar to play, pause, or skip tracks right from i
 
 **Keyboard layout** appears next to the status icons automatically once you have more than one language installed—click to open the list, or scroll the wheel to cycle through them. The clock can show seconds and alternate date formats, Bluetooth device batteries can appear as small rings, and anything you don't need can be hidden under *Settings → Islands*.
 
-![Light theme: weather, home panel and Start](docs/images/light.jpg)
+![Light theme: Quick settings panel expanded above the unified Dock in Full liquid mode](docs/images/light.jpg)
 
-**Glass and liquid modes.** Frosted glass is the default finish; switching to **Liquid** gives every surface thick-glass edges that bend whatever sits behind them like the bevelled edge of a slab of glass. Under *Settings → Appearance → Glass*, when *Glass style* is set to **Liquid** and *Background* is set to **Live**, two independent live-refraction toggles appear:
-
-- **Half liquid** (*"Blurred centre with liquid edges; supports screenshot capture"*): keeps a blurred live background in the middle while refracting live surroundings along the edges. Nacho Smooth stays visible in screenshots and screen recordings.
-- **Full liquid** (*"Full-pane liquid refraction; does not support screenshot capture"*): refracts the live desktop across the entire pane, at the trade-off that Nacho Smooth does not appear in screenshots or screen recordings.
-
-The two modes are mutually exclusive—turning one on switches the other off—and you can leave both off.
+<p align="center"><sub>Light theme: quick settings panel expanded above the unified Dock (<strong>Full liquid</strong> full-pane refraction, captured via a temporary capture mode).</sub></p>
 
 Colours adapt to your wallpaper, with both dark and light themes included. Everything supports full keyboard navigation and exposes names and values to screen readers. Animations turn off automatically when Windows disables them, or whenever you switch them off in Nacho Smooth alone. When Windows enters energy saver mode, Nacho Smooth slows down too—switching to wallpaper-backed glass and pausing continuous motion. If you use a Windows contrast theme, Nacho Smooth adopts its exact palette, replaces glass with solid backgrounds, and draws clear outlines around cards, buttons, and fields.
 
@@ -242,7 +251,7 @@ For pay-as-you-go services where there is only a remaining balance rather than a
 | [`crates/platform`](crates/platform) | Windows, audio, media, notifications, networking, and taskbar integration |
 | [`crates/shell`](crates/shell) | The main shell executable |
 
-See [docs/DESIGN.md](docs/DESIGN.md) for architecture and design rationale, and [CONTRIBUTING.md](CONTRIBUTING.md) if you want to make changes. Even the demo video and banner above are generated from code—see [`film`](film).
+See [docs/DESIGN.md](docs/DESIGN.md) for architecture and design rationale, and [CONTRIBUTING.md](CONTRIBUTING.md) if you want to make changes. Programmatic demo scenes live in [`film`](film) (the screenshots in this README are real-machine captures).
 
 ## Original Work & Attribution
 
