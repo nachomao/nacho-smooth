@@ -4,7 +4,13 @@ What is under a version here becomes the text of its release. Historical entries
 
 ## Unreleased (2026-12-30)
 
-> 中文说明：本分支自 Smooth v0.7.1（GPL-3.0-only）独立维护并更名为 Nacho Smooth，补充了原作署名与简体中文文档，支持首次启动自动复制旧版配置，更新检查与发布均指向 `nachomao/nacho-smooth` 的 GitHub Releases。
+> 中文说明：本分支自 Smooth v0.7.1（GPL-3.0-only）独立维护并更名为 Nacho Smooth，补充了原作署名与简体中文文档，支持首次启动自动复制旧版配置，更新检查与发布均指向 `nachomao/nacho-smooth` 的 GitHub Releases。现行版本新增液态玻璃双模式（半量液态与全量液态，兼顾截图可见性与整面实时折射），默认启用一体式 Dock 与厚玻璃折射边缘，并提供自带的 Win+Tab 任务视图概览。
+
+### New
+
+- Added dual live liquid-refraction modes under *Settings → Appearance → Glass* (available when *Glass style* is **Liquid** and *Background* is **Live**): mutually exclusive **Half liquid** (`look.live_refract`, blurred center with refracted edges, visible in screenshots and screen recordings) and **Full liquid** (`look.full_liquid`, full-pane live refraction, excluded from screenshot/recording capture), with migration from legacy `live_refract = true` configs.
+- Set **Dock** (`bar.style = "dock"`, under *Settings → Bar → Style of the bar*, alongside *Separate islands*) as the default bar style, placing each row on a unified floating glass plate with dividers, paired with thick-glass refracted edges in the Liquid finish.
+- Added a built-in **Win+Tab** overview (`general.win_tab = true` by default, configurable under *Settings → Shortcuts → Win+Tab*): displays windows on the current virtual desktop as glass cards animating out from their positions, with a virtual desktop bar below to switch, add, or close desktops and full keyboard control.
 
 ### Changed
 

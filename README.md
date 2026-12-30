@@ -21,7 +21,7 @@ Nacho Smooth replaces the taskbar, Start menu, Alt+Tab, and quick settings. It i
 
 ## What it does
 
-**The bar** gives each widget its own island: apps, date and weather, memory, CPU, GPU, disks, network, AI plan limits, GitHub activity, screen time, and wallpaper. Drag islands and apps to reorder them in the center or pin them to either end. You can group them on one floating dock, split them into separate glass islands, or run a single glass strip edge to edge. Icons magnify under the pointer, windows show live previews you can drag straight to where you want them, and apps asking for attention glow amber. The bar works on every monitor—bottom, top, or vertical on either side—and can auto-hide either always or only when a window touches it. Move the pointer to the screen edge and it unfolds outward from under the cursor; optionally, it can also surface whenever an app wants your attention.
+**The bar** uses a **Dock** style by default: each row of widgets—apps, date and weather, memory, CPU, GPU, disks, network, AI plan limits, GitHub activity, screen time, and wallpaper—sits together on a single floating glass plate with dividers between them. Under *Settings → Bar → Style of the bar*, you can switch to **Separate islands** so every widget gets its own piece of glass, or run a single glass strip edge to edge. Drag widgets and apps to reorder them in the center or pin them to either end. Icons magnify under the pointer, windows show live previews you can drag straight to where you want them, and apps asking for attention glow amber. The bar works on every monitor—bottom, top, or vertical on either side—and can auto-hide either always or only when a window touches it. Move the pointer to the screen edge and it unfolds outward from under the cursor; optionally, it can also surface whenever an app wants your attention.
 
 Hover over a media player on the bar to play, pause, or skip tracks right from its window preview. Nacho Smooth shows the controls the player exposes to Windows whenever it can match the app to a single media session. Turn off *Settings → Home panel → Music* to hide these controls.
 
@@ -43,7 +43,7 @@ Hover over a media player on the bar to play, pause, or skip tracks right from i
 
 **Alt+Tab** displays live window previews. Type to filter, press a number to jump straight to a window, or hit Delete / Ctrl+W to close it.
 
-**Win+Tab** spreads all windows on the current desktop onto glass cards that animate out from their actual positions, with virtual desktops lined up below. Click—or use arrow keys and Enter—to switch, press Delete or middle-click to close a window, and press Esc to back out. *Settings → Keys* hands the shortcut back to Windows if you prefer.
+**Win+Tab** opens Nacho Smooth's own overview: every window on the current virtual desktop flies out from its actual position onto a glass card, with a virtual desktop bar below to switch, add, or close desktops. Click—or use the arrow keys and Enter—to switch, press Delete or middle-click to close a window, and press Esc to back out. It is on by default; turn off *Settings → Shortcuts → Win+Tab* (Task View) to hand the shortcut back to Windows.
 
 **Touchscreens** work natively: tap to click, press and hold for context menus, and flick lists with momentum scrolling. Tapping a text field brings up the Windows touch keyboard and shifts the bar and its panels above it.
 
@@ -56,6 +56,13 @@ Hover over a media player on the bar to play, pause, or skip tracks right from i
 **Keyboard layout** appears next to the status icons automatically once you have more than one language installed—click to open the list, or scroll the wheel to cycle through them. The clock can show seconds and alternate date formats, Bluetooth device batteries can appear as small rings, and anything you don't need can be hidden under *Settings → Islands*.
 
 ![Light theme: weather, home panel and Start](docs/images/light.jpg)
+
+**Glass and liquid modes.** Frosted glass is the default finish; switching to **Liquid** gives every surface thick-glass edges that bend whatever sits behind them like the bevelled edge of a slab of glass. Under *Settings → Appearance → Glass*, when *Glass style* is set to **Liquid** and *Background* is set to **Live**, two independent live-refraction toggles appear:
+
+- **Half liquid** (*"Blurred centre with liquid edges; supports screenshot capture"*): keeps a blurred live background in the middle while refracting live surroundings along the edges. Nacho Smooth stays visible in screenshots and screen recordings.
+- **Full liquid** (*"Full-pane liquid refraction; does not support screenshot capture"*): refracts the live desktop across the entire pane, at the trade-off that Nacho Smooth does not appear in screenshots or screen recordings.
+
+The two modes are mutually exclusive—turning one on switches the other off—and you can leave both off.
 
 Colours adapt to your wallpaper, with both dark and light themes included. Everything supports full keyboard navigation and exposes names and values to screen readers. Animations turn off automatically when Windows disables them, or whenever you switch them off in Nacho Smooth alone. When Windows enters energy saver mode, Nacho Smooth slows down too—switching to wallpaper-backed glass and pausing continuous motion. If you use a Windows contrast theme, Nacho Smooth adopts its exact palette, replaces glass with solid backgrounds, and draws clear outlines around cards, buttons, and fields.
 
@@ -133,6 +140,19 @@ nacho-smooth.exe --install    copy into your user programs with a shortcut
 You can also install directly from a button under *Settings → General* when running unpacked. The installed binary lives at `%LOCALAPPDATA%\Programs\Nacho Smooth\nacho-smooth.exe`.
 
 Use `--quit` to exit, and `--uninstall` (or *Installed apps* in Windows) to remove Nacho Smooth along with its shortcuts and startup entries. Configuration, to-dos, and other local data live in `%LOCALAPPDATA%\Nacho Smooth`; you can edit `config.toml` by hand and changes apply as soon as you save. On first launch, if `%LOCALAPPDATA%\Nacho Smooth` doesn't exist yet and a legacy `%LOCALAPPDATA%\Smooth` folder is present, Nacho Smooth copies your settings and data across without altering or deleting the old folder. Uninstalling leaves your data alone unless you explicitly opt to delete it. Under *Settings → Privacy*, you can export your settings to a file for another PC or import them back.
+
+A few handy keys in `config.toml`:
+
+| Section & key | Default | What it controls |
+|---|---|---|
+| `[look] glass` | `"live"` | Glass backdrop (live backdrop is required for live liquid modes) |
+| `[look] finish` | `"frosted"` | Glass style; set to `"liquid"` for Liquid glass with thick-glass refracted edges |
+| `[look] live_refract` | `false` | **Half liquid** — blurred center, refracted edges, visible in screenshots |
+| `[look] full_liquid` | `false` | **Full liquid** — full-pane live refraction, hidden from screenshots |
+| `[bar] style` | `"dock"` | Unified floating dock with dividers (can be switched to separate islands in settings) |
+| `[general] win_tab` | `true` | Nacho Smooth Win+Tab overview (set `false` to hand Win+Tab back to Windows) |
+
+Existing configs that only set `live_refract = true` migrate automatically to Half liquid on and Full liquid off. If you edit `config.toml` by hand and set both `live_refract` and `full_liquid` to `true`, Full liquid takes precedence.
 
 Requires Windows 11 on x64 or ARM64. Built on build 26300 and used across other Windows 11 builds.
 
