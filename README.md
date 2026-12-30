@@ -1,7 +1,13 @@
 <p align="center"><img src="docs/images/banner.webp" width="100%" alt="The bar over three wallpapers: its glass takes their colours while the pill shows music, a message and the volume"></p>
 <h1 align="center">Nacho Smooth</h1>
-<p align="center">A shell for Windows 11: a floating bar of glass islands, and one pill that grows into whatever you need.</p>
-<p align="center"><a href="https://github.com/nachomao/nacho-smooth/releases/latest">Download</a> · <a href="#original-work--attribution">Original Smooth</a> · <a href="CHANGELOG.md">What is new</a></p>
+<p align="center">A Windows 11 shell: a floating bar of glass islands, plus a central pill that expands into whatever you need.</p>
+<p align="center"><a href="https://github.com/nachomao/nacho-smooth/releases/latest">Download</a> · <a href="#original-work--attribution">Original Smooth</a> · <a href="CHANGELOG.md">What's new</a></p>
+
+<div align="center">
+
+English | [简体中文](README.zh-CN.md)
+
+</div>
 
 > **Original Work & Attribution**  
 > **Nacho Smooth** is a fork of **Smooth**, originally created by **fursonek** ([https://github.com/fursonek/smooth](https://github.com/fursonek/smooth)), based on upstream baseline **v0.7.1**, and licensed under **GPL-3.0-only** (see [LICENSE](LICENSE)).  
@@ -9,255 +15,173 @@
 
 ![Dark theme: quick settings, home panel and Start above the bar](docs/images/dark.jpg)
 
-Nacho Smooth takes the place of the taskbar, the Start menu, Alt+Tab and the quick settings. It is one native program
-written in Rust, drawn by the compositor that Windows itself uses. No browser engine, no background service, no account.
+Nacho Smooth replaces the taskbar, Start menu, Alt+Tab, and quick settings. It is a single native Rust executable rendered directly through the Windows compositor—no browser engine, no background service, and no account required.
 
-> **State: 0.7, early.** It runs, and it is careful with your taskbar, but it is young, so expect
-> rough edges. `nacho-smooth --try` starts it next to the normal taskbar and changes nothing.
+> **Status: 0.7 (early release).** It works day to day and takes care not to strand your taskbar, but it is still young and has rough edges. Run `nacho-smooth --try` to test it alongside the regular Windows taskbar without changing anything.
 
 ## What it does
 
-**The bar** has one island per thing: apps, date and weather, memory, processor, graphics card, disks, network, AI plan
-limits, GitHub activity, screen time, wallpaper. Drag islands and apps to reorder them, within the middle of the bar or to one of its
-ends. They share one floating dock, or each is a piece of glass of its own, or all lie on one strip from side to side. Icons grow under the pointer, windows show live previews
-that can be dragged to where the window should go, a program that wants you turns amber. It appears on every screen, at
-the bottom, at the top or upright at one of the sides. It can hide by itself, always or only while a window reaches it:
-touch the edge of the screen and it comes out from under the pointer, spreading to both sides. If you like, it also comes out
-when a program wants you.
+**The bar** gives each widget its own island: apps, date and weather, memory, CPU, GPU, disks, network, AI plan limits, GitHub activity, screen time, and wallpaper. Drag islands and apps to reorder them in the center or pin them to either end. You can group them on one floating dock, split them into separate glass islands, or run a single glass strip edge to edge. Icons magnify under the pointer, windows show live previews you can drag straight to where you want them, and apps asking for attention glow amber. The bar works on every monitor—bottom, top, or vertical on either side—and can auto-hide either always or only when a window touches it. Move the pointer to the screen edge and it unfolds outward from under the cursor; optionally, it can also surface whenever an app wants your attention.
 
-Hover over a player on the bar to play, pause or skip tracks from its window preview. Nacho Smooth shows the controls the
-player offers to Windows when it can match the app to a single media session. Turn off *Settings → Home panel → Music*
-to hide these controls.
+Hover over a media player on the bar to play, pause, or skip tracks right from its window preview. Nacho Smooth shows the controls the player exposes to Windows whenever it can match the app to a single media session. Turn off *Settings → Home panel → Music* to hide these controls.
 
-**It answers to the touch.** Icons give way when pressed and hop when they open something, until its window is there. Buttons
-light up from the point of the click, islands rise to meet the pointer. There is a calm style without the bounces, and
-three speeds.
+**Responsive motion.** Icons press down on click and bounce while launching until their window appears. Buttons light up from where you clicked, and islands lift slightly toward the cursor. There is also a calm style without bounces, along with three animation speeds.
 
-**The pill** in the middle shows what matters now: the music with a live sound wave, a running timer, the next event, a
-notification, a volume change, a microphone or camera in use, a login code to copy. Click it and it becomes the home panel:
+**The pill** in the center surfaces whatever is active right now: playing music with a live sound wave, a running timer, your next event, incoming notifications, volume changes, an active microphone or camera, or a login code ready to copy. Click it to open the home panel:
 
-- player with seeking, a volume of its own and, if you switch them on, the words of the song; timer, stopwatch and focus mode;
-- stash: the last things you copied, and files you dropped on the pill, ready to be dragged out again into any program;
-- to-do list, notifications, calendar. “Dentist at 3 pm tomorrow” is enough to add an event. The pill can remind you a few
-  minutes before one, and when it is a video call, a click joins it. The days of a second calendar can stand below those of the
-  month: the Persian, Islamic or Hebrew one, or the lunar one of China, Vietnam or Korea. The first three can also count the months.
+- a media player with seeking, per-player volume, and optional synced lyrics; plus a timer, stopwatch, and focus mode;
+- a stash holding your recent clipboard items and any files dropped onto the pill, ready to drag back out into another app;
+- a to-do list, notifications, and a calendar. Typing "Dentist at 3 pm tomorrow" is enough to add an event. The pill can remind you a few minutes beforehand, and video calls get a one-click join button. You can also show a secondary calendar underneath the monthly grid—Persian, Islamic, Hebrew, or the Chinese, Vietnamese, or Korean lunar calendar. The first three can drive the month layout as well.
 
-**What you copied** opens with <kbd>Win</kbd>+<kbd>V</kbd>: texts, links, colours, files, and pictures you can actually see.
-Type to search, arrows to choose, and <kbd>Enter</kbd> puts it right where you were typing. What you use often can be kept for good.
-The text in a picture can be copied, and a link becomes a QR code for your phone. How many things stay, and for how long, is up to you.
+**Clipboard history** opens with <kbd>Win</kbd>+<kbd>V</kbd>: text, links, colours, files, and image thumbnails you can actually see. Type to filter, use arrow keys to pick, and hit <kbd>Enter</kbd> to paste straight into the active field. Frequently used items can be pinned permanently. You can copy text out of images via OCR, or turn any link into a QR code for your phone. Both the history size and retention period are up to you.
 
-**A screenshot** flies into the pill and waits there for a few seconds. Drag it straight into a chat or a folder, or point at it for a
-closer look and draw on it. If you do nothing, it goes away by itself, and is in the list if you need it later.
-A finished download can wait there in the same way, if you switch that on under *Settings → Notifications*.
+**Screenshots** fly into the pill and linger for a few seconds. Drag one directly into a chat or folder, or hover for a closer look and mark it up. Ignore it and it dismisses itself while staying available in your history. Completed downloads can appear in the pill the same way if you enable it under *Settings → Notifications*.
 
 ![The clipboard list and a screenshot in the pill](docs/images/clipboard.jpg)
 
-**Start and search** open with the Windows key: apps, Steam games, programs on your desktop, settings, the tools of Windows such as
-the Device Manager, files, sums (`today + 90` too), a few words with a meaning of their own (`timer 10`, `yt lo-fi`, `gh rust`), and the web. A right click on an app pins it, runs it as administrator, shows where
-its file is, or uninstalls it. One slip of the fingers does no harm, nor does Russian typed on the English layout or the other way round.
-What you chose for the same letters before comes first. Pinned apps can be dragged into order, and onto one another to make a folder.
-Below them are all apps, as tiles or as a list with letters. Start opens out of the pill, at its button or in the middle of the screen, and the web is
-searched with the engine you like, or with an address of your own.
+**Start and search** open with the Windows key: installed apps, Steam games, desktop shortcuts, settings, Windows tools like Device Manager, local files, calculations (including dates like `today + 90`), quick commands (`timer 10`, `yt lo-fi`, `gh rust`), and web search. Right-click an app to pin it, run it as administrator, open its file location, or uninstall it. Search forgives typos—and even Russian typed on an English keyboard layout or vice versa—and prioritizes results you previously picked for the same query. Drag pinned apps to reorder them, or drop one onto another to create a folder. Below your pins sits the full app list, either as a tile grid or an alphabetical list. Start can open from the pill, its own button, or the center of the screen, and web searches use whichever search engine or custom URL you prefer.
 
-**Alt+Tab** shows live windows. Type to filter, press a number to jump, Delete or Ctrl+W to close.
+**Alt+Tab** displays live window previews. Type to filter, press a number to jump straight to a window, or hit Delete / Ctrl+W to close it.
 
-**Win+Tab** shows all windows of the desktop at once, each on a card of glass that it flies to from its place, with the virtual desktops below
-them. A click or the arrows and Enter choose one, Delete or a middle click closes it, Esc goes back. *Settings → Keys* gives the key back to Windows.
+**Win+Tab** spreads all windows on the current desktop onto glass cards that animate out from their actual positions, with virtual desktops lined up below. Click—or use arrow keys and Enter—to switch, press Delete or middle-click to close a window, and press Esc to back out. *Settings → Keys* hands the shortcut back to Windows if you prefer.
 
-**On a touch screen** a tap is a click, a finger that rests opens the menu, and lists scroll with it and go on when they are pushed.
-Tapping a text field calls the keyboard of Windows, and the bar and its panels move above it.
+**Touchscreens** work natively: tap to click, press and hold for context menus, and flick lists with momentum scrolling. Tapping a text field brings up the Windows touch keyboard and shifts the bar and its panels above it.
 
-**AI plan limits** of all your accounts are one small mark on the bar, a ring for each that empties as the plan is used,
-quiet until little is left. A click shows how much of every limit is left, when it starts over, and whether it will last at
-this pace. Those who want more on the bar can have a ring with the symbol of the service for each account, numbers, names, and the session together
-with the week. With many accounts the panel can put those of one service together. The numbers come from what other programs keep on your computer: [T3 Code](https://github.com/pingdotgg/t3code)
-(every account you use in it, also when it works in WSL), the Claude app, Claude Code, Codex, Orca, or [any file or address of your own](#limits-from-anywhere).
+**AI plan limits** across all your accounts fit into a single subtle indicator on the bar—one ring per account that drains as usage grows, staying quiet until a limit runs low. Click it to see remaining quota, reset times, and whether your current pace will last until reset. If you want more detail directly on the bar, you can show each service's icon, numbers, account names, and both session and weekly limits together. When you have several accounts, the panel can group them by service. Usage is read locally from [T3 Code](https://github.com/pingdotgg/t3code) (every account you use there, including inside WSL), the Claude desktop app, Claude Code, Codex, Orca, or [any JSON file or URL of your own](#limits-from-anywhere).
 
-**Agents.** If you let several of them work in T3 Code, the pill can tell you when one is done, has a question or needs your
-permission, and a click opens that thread. Sessions of GitHub Copilot, in its app or in a terminal, and those of OpenCode or OpenChamber can do the same. Off until you switch it on
-under *Notifications*.
+**Agents.** If you run multiple agents in T3 Code, the pill alerts you when one finishes, asks a question, or needs permission—clicking jumps straight to that thread. GitHub Copilot sessions (in its app or a terminal), OpenCode, and OpenChamber work the same way. Off by default; turn it on under *Notifications*.
 
-**Quick settings** hold Wi-Fi, Bluetooth with the batteries of your devices, sound output, a volume for every app, brightness
-(external monitors too), power mode, colour picker, night light, and the icons other programs keep in the notification area.
-The tiles can be chosen and put in order under *Settings → Quick settings*, where more of them wait: dark mode, airplane mode,
-hotspot, VPN, battery saver, muting the microphones, and what a second screen shows, as with <kbd>Win</kbd>+<kbd>P</kbd>.
-While a USB stick, a card or an external disk is plugged in, it has a line there to open or eject it.
+**Quick settings** bring together Wi-Fi, Bluetooth (with device battery levels), sound output, per-app volume, brightness (including external monitors), power mode, a colour picker, night light, and notification-area icons. Choose and reorder tiles under *Settings → Quick settings*, where extra tiles live: dark mode, airplane mode, hotspot, VPN, battery saver, microphone mute, and display projection (like <kbd>Win</kbd>+<kbd>P</kbd>). Whenever a USB drive, memory card, or external disk is plugged in, a row appears to open or safely eject it.
 
-**The language of the keyboard** stands next to them as soon as you have more than one: a click opens the list, the wheel
-goes to the next. The clock can have seconds and other dates, the batteries of your Bluetooth devices can be small rings, and what
-you do not need can be hidden, all under *Settings → Islands*.
+**Keyboard layout** appears next to the status icons automatically once you have more than one language installed—click to open the list, or scroll the wheel to cycle through them. The clock can show seconds and alternate date formats, Bluetooth device batteries can appear as small rings, and anything you don't need can be hidden under *Settings → Islands*.
 
 ![Light theme: weather, home panel and Start](docs/images/light.jpg)
 
-Colours follow the wallpaper. There is a dark and a light theme, keyboard control everywhere, names and values for screen readers,
-and no movement when Windows is told to show no animations, or when you switch them off in Nacho Smooth alone.
-While Windows saves energy, Nacho Smooth does too: calmer, with glass made from the wallpaper and nothing that keeps moving.
-If you use a contrast theme in Windows, Nacho Smooth takes on its colours, with plain backgrounds instead of glass and outlines around cards,
-buttons and fields.
+Colours adapt to your wallpaper, with both dark and light themes included. Everything supports full keyboard navigation and exposes names and values to screen readers. Animations turn off automatically when Windows disables them, or whenever you switch them off in Nacho Smooth alone. When Windows enters energy saver mode, Nacho Smooth slows down too—switching to wallpaper-backed glass and pausing continuous motion. If you use a Windows contrast theme, Nacho Smooth adopts its exact palette, replaces glass with solid backgrounds, and draws clear outlines around cards, buttons, and fields.
 
 **Languages:** English, Bahasa Indonesia, Català, Čeština, Dansk, Deutsch, Eesti, Español, Français, Hrvatski, Italiano, Latviešu, Lietuvių,
 Magyar, Nederlands, Norsk bokmål, Polski, Português, Română, Slovenčina, Slovenščina, Srpski, Suomi, Svenska, Tiếng Việt, Türkçe, Ελληνικά,
-Български, Қазақша, Русский, Українська, العربية, فارسی, हिन्दी, বাংলা, ไทย, 日本語, 简体中文, 繁體中文 and 한국어. Arabic and Persian turn the layout around,
-from right to left. Nacho Smooth follows the display language of Windows, or the one you choose under *Settings → General*. A better word or another
-language is [a small change](CONTRIBUTING.md#languages).
+Български, Қазақша, Русский, Українська, العربية, فارسی, हिन्दी, বাংলা, ไทย, 日本語, 简体中文, 繁體中文 and 한국어. Arabic and Persian mirror the entire layout right to left. Nacho Smooth follows your Windows display language by default, or whichever language you pick under *Settings → General*. Fixing a translation or adding a new language is [a small change](CONTRIBUTING.md#languages).
 
 | Keys | |
 |---|---|
-| <kbd>Win</kbd> or <kbd>Ctrl</kbd>+<kbd>Esc</kbd> | Start and search; <kbd>→</kbd> at the end of what you typed reaches the buttons of the chosen result |
-| <kbd>Win</kbd>+<kbd>1</kbd>…<kbd>9</kbd> | that app on the bar; with <kbd>Shift</kbd> a new window |
-| <kbd>Win</kbd>+<kbd>A</kbd> | quick settings |
-| <kbd>Win</kbd>+<kbd>X</kbd>, or a right click on Start | the tools of Windows, a terminal, and shutting down |
-| <kbd>Win</kbd>+<kbd>N</kbd> | notifications in the home panel |
-| <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>V</kbd> | volume of each app, and where the sound goes |
-| <kbd>Win</kbd>+<kbd>B</kbd> | focus the first notification-area icon in quick settings, or behind the arrow of the tray icons. Use the arrows to choose one and <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key to open its menu |
-| <kbd>Win</kbd>+<kbd>V</kbd> | what you copied; <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copies it without pasting, <kbd>Ctrl</kbd>+<kbd>P</kbd> keeps it, <kbd>Ctrl</kbd>+<kbd>Tab</kbd> shows only pictures, texts or files |
-| <kbd>Alt</kbd>+<kbd>Tab</kbd> | windows |
-| <kbd>Win</kbd>+<kbd>Tab</kbd> | all windows of this desktop, and the other desktops |
-| wheel over the pill or the status | volume. *Settings → Bar → Mouse wheel over the bar* makes it switch virtual desktops instead, over every island |
-| middle click on an app | new window by default. Turn on *Settings → Apps and windows → Middle-click to close an app* to close all its windows instead |
-| drag a pinned app in Start | put it where you like; dropped on another app it makes a folder. <kbd>Ctrl</kbd> with an arrow does the same without a mouse |
-| <kbd>Shift</kbd>+click on an app | new window |
-| wheel over an app | goes through its windows or changes its volume, once *Settings → Apps and windows → Scrolling over an app* says so |
-| click on an app with several windows | the next one. *Settings → Apps and windows → Several windows of an app* can show all of them instead, or give each an icon |
-| drag a window's preview | move the window there, also to another screen; <kbd>Esc</kbd> puts it back |
-| drop a file on an app | the app opens it. Wait instead, and its window comes forward, or its windows to choose from; over *Show desktop* the desktop does |
-| drop a program or a shortcut between the apps | it is pinned there |
-| right click | menu; <kbd>Shift</kbd>+right click on a notification-area icon to pin it, unpin it or end its program |
-| <kbd>Shift</kbd>+*Restart* | restart into the recovery options of Windows |
+| <kbd>Win</kbd> or <kbd>Ctrl</kbd>+<kbd>Esc</kbd> | Open Start and search; press <kbd>→</kbd> at the end of your query to reach actions for the selected result |
+| <kbd>Win</kbd>+<kbd>1</kbd>…<kbd>9</kbd> | Switch to that app on the bar; hold <kbd>Shift</kbd> for a new window |
+| <kbd>Win</kbd>+<kbd>A</kbd> | Open quick settings |
+| <kbd>Win</kbd>+<kbd>X</kbd>, or right-click on Start | Windows system tools, terminal, and power menu |
+| <kbd>Win</kbd>+<kbd>N</kbd> | Open notifications in the home panel |
+| <kbd>Win</kbd>+<kbd>Ctrl</kbd>+<kbd>V</kbd> | Per-app volume mixer and audio output switcher |
+| <kbd>Win</kbd>+<kbd>B</kbd> | Focus the first notification-area icon in quick settings, or inside the tray-icons flyout; use arrow keys to move and <kbd>Shift</kbd>+<kbd>F10</kbd> or the Menu key for its menu |
+| <kbd>Win</kbd>+<kbd>V</kbd> | Clipboard history; <kbd>Ctrl</kbd>+<kbd>Enter</kbd> copies without pasting, <kbd>Ctrl</kbd>+<kbd>P</kbd> pins an item, <kbd>Ctrl</kbd>+<kbd>Tab</kbd> filters to pictures, text, or files |
+| <kbd>Alt</kbd>+<kbd>Tab</kbd> | Window switcher |
+| <kbd>Win</kbd>+<kbd>Tab</kbd> | All windows on this desktop, plus virtual desktops |
+| Scroll wheel over the pill or status | Adjust volume. Enable *Settings → Bar → Mouse wheel over the bar* to switch virtual desktops over any island instead |
+| Middle-click on an app | Open a new window by default. Turn on *Settings → Apps and windows → Middle-click to close an app* to close all of its windows instead |
+| Drag a pinned app in Start | Reorder it, or drop it onto another app to make a folder. <kbd>Ctrl</kbd> + arrow keys do the same from the keyboard |
+| <kbd>Shift</kbd>+click on an app | Open a new window |
+| Scroll wheel over an app | Cycle through its windows or adjust its volume, once configured under *Settings → Apps and windows → Scrolling over an app* |
+| Click on an app with multiple windows | Switch to the next window. *Settings → Apps and windows → Several windows of an app* can show all of them instead, or give each window its own icon |
+| Drag a window preview | Move that window directly, even onto another monitor; press <kbd>Esc</kbd> to cancel |
+| Drop a file onto an app | Open the file with that app. Hover instead to bring its window (or window picker) forward; hover over *Show desktop* to reveal the desktop |
+| Drop a program or shortcut between apps | Pin it right there on the bar |
+| Right-click | Context menu; <kbd>Shift</kbd>+right-click a notification-area icon to pin, unpin, or close its app |
+| <kbd>Shift</kbd>+*Restart* | Restart into Windows recovery options |
 
-Each of these can be handed back to Windows in the settings.
+Every one of these shortcuts can be handed back to Windows in the settings.
 
-Turn on *Settings → Bar → Floating panels* to open Start, search, quick settings and other panels above the bar without moving its icons.
-If the bar is at the top, panels open below it. Turn the switch off to let the islands expand again.
+Enable *Settings → Bar → Floating panels* to open Start, search, quick settings, and other panels above the bar without shifting its icons (or below the bar when it sits at the top). Turn it off if you prefer islands to expand in place.
 
-To show the bar on the main monitor alone, turn off *Settings → Bar → On every screen*. With a bar on every screen, *Open apps* below it chooses
-whether each shows all open apps or only those with a window on that screen. With several monitors, *Settings for* at the top of the pages *Bar*
-and *Islands* chooses one of them: whether it has a bar, when that hides, and which islands are left out there.
+To show the bar only on your main monitor, turn off *Settings → Bar → On every screen*. When the bar appears on every monitor, *Open apps* below controls whether each screen lists all open apps or only the ones with windows on that screen. In multi-monitor setups, *Settings for* at the top of the *Bar* and *Islands* pages lets you configure each monitor individually—whether it has a bar, when it hides, and which islands to omit.
 
-Turn on *Settings → Islands → Show desktop* for a button in the corner that works like <kbd>Win</kbd>+<kbd>D</kbd>.
-Click it to show the desktop and click again to bring your windows back. Drag it along the bar to move it.
+Enable *Settings → Islands → Show desktop* to add a corner button that behaves like <kbd>Win</kbd>+<kbd>D</kbd>: click once to show the desktop, click again to restore your windows, and drag it along the bar to place it wherever you like.
 
-*Settings → Islands → Virtual desktops* shows them as dots or numbers. Click one to go there, or the one you are on for Task View. The wheel
-goes to the next, and a right click opens a menu to add or close one.
+*Settings → Islands → Virtual desktops* displays desktops as dots or numbers. Click one to switch, click the active one to open Task View, scroll to cycle, or right-click to add or close a desktop.
 
-If an open window is missing from the bar and Alt+Tab, look under *Settings → Apps and windows → Always show*. Apps that ask to be left out are listed
-there, and so are overlays that let clicks through. Switch one on to see its windows.
+If an open window is missing from the bar and Alt+Tab, check *Settings → Apps and windows → Always show*. Apps that opt out of the taskbar and click-through overlays are listed there—toggle one on to show its windows.
 
-To keep a notification-area icon on the bar, open quick settings and drag it there, or choose *Pin icons* beside *In the background*.
-You can also use *Settings → Islands → Tray icons*, where icons you never need can be hidden. Pinned icons appear together while their
-apps are running. Drag them to change their order or to take one off the bar, and the rim of the group to move it. When space runs out,
-select the count to see the rest in quick settings. If a click on an app that only runs in the notification area starts a second one, choose
-*Open by its tray icon* in its menu on the bar. Switch on *An arrow for the other tray icons* there to open all that are not pinned
-in a small panel at the bar instead.
+To pin a notification-area icon onto the bar, open quick settings and drag it out, or pick *Pin icons* next to *In the background*. You can also manage icons under *Settings → Islands → Tray icons*, including hiding ones you never need. Pinned icons stay grouped while their apps run; drag individual icons to reorder or unpin them, or drag the group's rim to move the whole cluster. When space runs tight, click the overflow count to see the remaining icons in quick settings. If clicking a tray-only app launches a second instance instead of opening its window, select *Open by its tray icon* in its bar context menu. Turning on *An arrow for the other tray icons* opens unpinned icons in a compact flyout next to the bar instead of inside quick settings.
 
-If a message shows twice, as a banner of Windows and in the pill, choose one of them under *Settings → Notifications*. To keep the pill,
-switch on *Hide the banners of Windows*. To keep the banners, set *Show new ones* to *Off*. If you turn off the banners of an app in Windows itself,
-leave its notifications in the notification center on: Nacho Smooth reads them there.
+If notifications appear twice—both as a Windows banner and in the pill—pick one under *Settings → Notifications*: enable *Hide the banners of Windows* to keep only the pill, or set *Show new ones* to *Off* to keep Windows banners. If you disable banners for a specific app inside Windows settings, leave its notifications turned on in the notification center so Nacho Smooth can still read them.
 
-A right click on a message, in the pill or in the home panel, keeps its app quiet from then on. If it only said that a window or an icon flashes, that
-alone can be ignored. *Settings → Notifications* lists both.
+Right-clicking a notification in the pill or home panel mutes that app going forward. If it only alerted you that a window or tray icon flashed, you can ignore flashing alone. Both lists can be managed under *Settings → Notifications*.
 
 ## Your taskbar always comes back
 
-Replacing a part of the system is only acceptable if it can never leave you without one.
+Replacing a core piece of the desktop is only acceptable if it can never leave you stranded.
 
-- What the taskbar was like is written down **before** it is hidden.
-- A second, tiny process waits for the first. When Nacho Smooth quits, crashes or is killed, even together with its process tree, that one
-  puts the taskbar back. After a crash it also starts Nacho Smooth again, unless it had been running for less than a minute.
-- No system file is touched, nothing is injected into other programs, no administrator rights are needed.
-- If all else fails: `nacho-smooth --restore`.
+- Your taskbar's exact state is saved to disk **before** anything is hidden.
+- A tiny second guard process watches the main one. If Nacho Smooth exits, crashes, or gets killed—even via "End process tree"—the guard immediately restores the Windows taskbar. After a crash, it also restarts Nacho Smooth unless it had been running for less than a minute.
+- No system files are modified, nothing is injected into other processes, and administrator rights are never required.
+- If all else fails, run `nacho-smooth --restore`.
 
 ## Getting it
 
-Download `nacho-smooth.exe` from [GitHub Releases](https://github.com/nachomao/nacho-smooth/releases) (or `nacho-smooth-arm64.exe` for a PC with an ARM processor), or build it from this repository using [Rust](https://rustup.rs) and the Visual Studio C++ build tools:
+Download `nacho-smooth.exe` from [GitHub Releases](https://github.com/nachomao/nacho-smooth/releases) (or `nacho-smooth-arm64.exe` for ARM64 PCs), or build from source using [Rust](https://rustup.rs) and the Visual Studio C++ build tools:
 
 ```
 cargo build --release
 ```
 
-The program is then one file in `target\release\nacho-smooth.exe` (or build with `--profile fast` for day-to-day testing in `target\fast\nacho-smooth.exe`):
+That produces a single executable at `target\release\nacho-smooth.exe` (or build with `--profile fast` for quick day-to-day testing at `target\fast\nacho-smooth.exe`):
 
 ```
-nacho-smooth.exe --try        beside the Windows taskbar, no keys taken
-nacho-smooth.exe              the real thing
-nacho-smooth.exe --install    copies it to your programs, with a shortcut
+nacho-smooth.exe --try        run beside the Windows taskbar, no keys taken
+nacho-smooth.exe              run for real
+nacho-smooth.exe --install    copy into your user programs with a shortcut
 ```
 
-The last one is also a button under *Settings → General* while Nacho Smooth is not installed. The installed binary lives in
-`%LOCALAPPDATA%\Programs\Nacho Smooth\nacho-smooth.exe`.
+You can also install directly from a button under *Settings → General* when running unpacked. The installed binary lives at `%LOCALAPPDATA%\Programs\Nacho Smooth\nacho-smooth.exe`.
 
-`--quit` ends it, and `--uninstall` (or *Installed apps* in Windows) removes it, with everything it added elsewhere. Settings, to-dos and the rest live in
-`%LOCALAPPDATA%\Nacho Smooth`; `config.toml` can be edited by hand, and a change counts as soon as the file is saved. On first run, if `%LOCALAPPDATA%\Nacho Smooth`
-does not exist yet and a legacy `%LOCALAPPDATA%\Smooth` folder is present, Nacho Smooth copies your settings and data to the new folder without modifying or deleting the old one.
-Data is only deleted on uninstall if you explicitly say so.
-*Settings → Privacy* writes the settings into a file for another PC, and reads them from one.
+Use `--quit` to exit, and `--uninstall` (or *Installed apps* in Windows) to remove Nacho Smooth along with its shortcuts and startup entries. Configuration, to-dos, and other local data live in `%LOCALAPPDATA%\Nacho Smooth`; you can edit `config.toml` by hand and changes apply as soon as you save. On first launch, if `%LOCALAPPDATA%\Nacho Smooth` doesn't exist yet and a legacy `%LOCALAPPDATA%\Smooth` folder is present, Nacho Smooth copies your settings and data across without altering or deleting the old folder. Uninstalling leaves your data alone unless you explicitly opt to delete it. Under *Settings → Privacy*, you can export your settings to a file for another PC or import them back.
 
-Needs Windows 11, on x64 or ARM64. It is made on build 26300 and used on others.
+Requires Windows 11 on x64 or ARM64. Built on build 26300 and used across other Windows 11 builds.
 
-**Updates** are distributed via [GitHub Releases](https://github.com/nachomao/nacho-smooth/releases). Nacho Smooth checks for new versions automatically inside the app and tells you once per release (nothing is installed without your confirmation). You can switch automatic checks off under *Settings → About*.
+**Updates** are published on [GitHub Releases](https://github.com/nachomao/nacho-smooth/releases). Nacho Smooth checks for new versions in-app and notifies you once per release without installing anything automatically. You can turn update checks off under *Settings → About*.
 
 ## What it costs
 
-Release build, Ryzen 7 9800X3D, Radeon RX 7900 XTX, Windows 11 build 26300, December 2026:
+Measured on a release build, Ryzen 7 9800X3D, Radeon RX 7900 XTX, Windows 11 build 26300 (December 2026):
 
 | | |
 |---|---|
-| Program file | 4 MB, nothing beside it |
-| From starting it to seeing the bar | 120–150 ms |
-| Private memory, one 1080p screen | 20 MB; 44 MB after Start has shown its apps |
+| Executable size | 4 MB, single standalone file |
+| Startup to visible bar | 120–150 ms |
+| Private memory, one 1080p screen | 20 MB; 44 MB after Start loads all apps |
 | Private memory, three screens | 26 MB |
-| Processor while nothing is touched | 0.2–0.4 % of one core (of sixteen), with the memory, processor and disk islands on |
-| The guard process | under 1 MB |
+| Idle CPU usage | 0.2–0.4% of one core (out of 16), with memory, CPU, and disk islands enabled |
+| Guard process | under 1 MB |
 
-The interface sleeps between events, and the compositor moves things at the refresh rate of each screen without it. Processor
-time at rest comes from reading the load for the islands every two seconds, and from the sound wave while music plays.
+The UI sleeps between events, and the Windows compositor handles animations at each monitor's native refresh rate independently. Idle CPU time comes solely from polling system meters every two seconds and animating the sound wave while music plays.
 
 ## Privacy
 
-There is no telemetry and no account. One thing is on from the start, and can be switched off under *Settings → About*: a few times a day Nacho Smooth asks GitHub (`nachomao/nacho-smooth`) whether there is a new version. GitHub sees what it sees of every visitor, an address and the name of the program. Everything else talks to the network only once you switch it on:
+No telemetry and no account. Only one network check is enabled by default—and can be turned off under *Settings → About*: a few times a day, Nacho Smooth checks GitHub (`nachomao/nacho-smooth`) for a newer release. GitHub sees standard request metadata (your IP address and the app's user agent). Every other network feature stays completely offline until you turn it on:
 
 | | |
 |---|---|
-| New versions | nothing about you or your computer, to [GitHub](https://github.com/nachomao/nacho-smooth/releases) |
-| Weather, and the air if you ask for it | what you type to find your town, then its coordinates (or those of where you are, to about a kilometre, if you choose that), to [Open-Meteo](https://open-meteo.com) |
-| GitHub activity | your public contributions page, once you enter a user name |
-| Calendars | the `.ics` addresses you add |
-| Lyrics | title and artist of each song you play, once, to [LRCLIB](https://lrclib.net) |
-| AI plan limits | the `https://` addresses you add, if any; Claude Code and Codex ask their own makers when you let Nacho Smooth start them |
+| Update checks | Nothing about you or your PC, sent to [GitHub](https://github.com/nachomao/nacho-smooth/releases) |
+| Weather and air quality | Your city search query, then its coordinates (or your Windows location rounded to ~1 km if you pick that), sent to [Open-Meteo](https://open-meteo.com) |
+| GitHub activity | Your public contributions page, once you enter a username |
+| Calendars | Only the `.ics` URLs you add |
+| Lyrics | Title and artist of each playing track, sent once to [LRCLIB](https://lrclib.net) |
+| AI plan limits | Any `https://` URLs you add; Claude Code and Codex talk to their own backends if you enable background checks |
 
-Login codes are found by looking at notifications on your computer, stay there, and are never written to the disk unless you
-pin one. The clipboard list, pictures included, is a folder on your computer and nothing else, encrypted for your Windows account; a picture
-you drag out or open is an ordinary file from then on. The list can be switched off, and
-leaves out what password managers mark as private, and text that looks like an access key. AI plan limits come from files T3 Code, the Claude app, Codex and, if you
-switch it on, Orca keep on your computer and from the status line of Claude Code, which you can connect and disconnect in the settings. If you allow it there, Nacho Smooth
-also starts Claude Code and Codex now and then, hidden, to ask them how much is left. They use their own sign-in; Nacho Smooth never signs in anywhere,
-and never reads the keys of another program. The pictures of people in notifications come from the list of notifications Windows keeps, which
-is only read while the home panel, the pill or login codes need it.
+Login codes are read from local Windows notifications, stay in memory, and are never written to disk unless you pin one. Clipboard history—images included—lives strictly in a local folder encrypted to your Windows user account; dragging out or opening an image writes an ordinary file from that point on. Clipboard history can be turned off entirely, and automatically skips items marked private by password managers as well as strings that look like access keys. AI plan limits are read from local files written by T3 Code, the Claude app, Codex, and (if enabled) Orca, plus Claude Code's status line (which you can connect or disconnect in settings). If you opt in under settings, Nacho Smooth can also invoke Claude Code and Codex briefly in the background to query current limits using their own sign-in; Nacho Smooth never signs in anywhere and never reads another program's credentials. Contact avatars in notifications come from Windows' local notification database, which is only queried when the home panel, pill, or login-code extractor needs it.
 
-A program in the place of the taskbar sees more than most. None of this leaves your computer:
+Because a taskbar replacement sits close to the OS, it sees more than an ordinary app. None of this data ever leaves your PC:
 
-- **Keys.** To answer <kbd>Win</kbd>, <kbd>Alt</kbd>+<kbd>Tab</kbd>, <kbd>Win</kbd>+<kbd>V</kbd> and the volume keys before Windows does, every key passes through
-  [a hook](crates/platform/src/keys.rs), which some virus scanners warn about. It knows which keys are down, picks out its shortcuts and lets the rest through;
-  only while the window switcher is open it takes what you type there. It is gone once the Windows key, Alt+Tab, the volume keys, Win+V and *Small changes*
-  are switched off. The colour picker has one of its own while you choose.
-- **Sound.** While the wave of the music is on the screen, Nacho Smooth measures what the speakers play. Nothing is kept but the height of five bars. It never
-  records a microphone or a camera, and only asks Windows which programs do.
-- **Screen.** Windows draws the previews of windows itself, without giving Nacho Smooth the pictures. Only the colour picker looks at the screen, at the one point
-  under the pointer.
-- **Files of others.** The list of notifications of Windows, the recent files, the names of new downloads if you want to be told, the lists of games of Steam, and
-  what T3 Code, the Claude app, Codex, Copilot, OpenCode and Orca keep about limits and sessions. Changed are only the status line of Claude Code when you connect it, with a copy of the old
-  file beside it, and the shortcut to a recent file that you take off the list.
+- **Keys.** To handle <kbd>Win</kbd>, <kbd>Alt</kbd>+<kbd>Tab</kbd>, <kbd>Win</kbd>+<kbd>V</kbd>, and volume keys before Windows does, keystrokes pass through [a low-level keyboard hook](crates/platform/src/keys.rs)—which can occasionally trigger antivirus warnings. It tracks modifier state, intercepts only configured shortcuts, and passes everything else untouched; it only reads typed characters while the window switcher is open. Turn off the Windows key, Alt+Tab, volume keys, Win+V, and *Small changes*, and the hook is removed completely. The colour picker uses a temporary hook only while picking.
+- **Audio.** While the music waveform is visible, Nacho Smooth samples speaker output and keeps nothing beyond the heights of five bars. It never records from a microphone or camera—it only asks Windows which apps currently have them open.
+- **Screen.** Windows renders live window previews directly without handing pixel buffers to Nacho Smooth. Only the colour picker inspects the screen, reading the single pixel beneath the cursor.
+- **Other apps' files.** Windows notification history, recent files, new download filenames (if enabled), Steam game lists, and local limit/session files from T3 Code, the Claude app, Codex, Copilot, OpenCode, and Orca. The only files Nacho Smooth modifies are Claude Code's `statusLine` config when you connect it (saving a backup alongside it) and any recent-file shortcut you explicitly remove from the list.
 
 ## Several accounts of Claude Code
 
-If you keep them apart with `CLAUDE_CONFIG_DIR`, each account shows up on its own, named after its folder: `.claude-work` is *Claude work*.
-Nacho Smooth connects one folder by itself. For the others, copy the `statusLine` part of that `settings.json` into theirs. Claude Code inside
-WSL can use the same command, with the path of Linux and `WSLENV=CLAUDE_CONFIG_DIR` in front of it.
+If you separate accounts with `CLAUDE_CONFIG_DIR`, each one shows up independently and takes its name from its directory—for example, `.claude-work` appears as *Claude work*. Nacho Smooth hooks up one folder automatically; for the rest, copy the `statusLine` block from that `settings.json` into each other config folder. Claude Code running inside WSL works with the same command by pointing to the Linux path and prefixing `WSLENV=CLAUDE_CONFIG_DIR`.
 
 ## Limits from anywhere
 
-*Settings → AI limits → Something else* takes the path of a JSON file or an `https://` address. Whatever can write this
-can put a limit on the bar:
+*Settings → AI limits → Something else* accepts either a local JSON file path or an `https://` URL. Anything that writes this format can put a limit on the bar:
 
 ```json
 {
@@ -266,10 +190,9 @@ can put a limit on the bar:
 }
 ```
 
-`used` is a percentage unless there is an `of`. `resets_at` is a date or Unix seconds, `minutes` is how long the limit runs; both
-may be left out. For several accounts, give a list of these, or `{"accounts": [...]}`. The file is read again as soon as it changes, an address every five minutes.
+`used` is treated as a percentage unless `of` is provided. `resets_at` accepts an ISO date or Unix timestamp in seconds, and `minutes` specifies the window duration; both are optional. For multiple accounts, pass a JSON array of these objects or `{"accounts": [...]}`. Local files reload as soon as they change; URLs refresh every five minutes.
 
-Where you pay by use there is no share, only what is left. Give that instead, or next to the windows:
+For pay-as-you-go services where there is only a remaining balance rather than a percentage quota, pass `balance` instead of—or alongside—`windows`:
 
 ```json
 [
@@ -278,46 +201,35 @@ Where you pay by use there is no share, only what is left. Give that instead, or
 ]
 ```
 
-`currency` is a code of three letters, or a word such as `credits`. `maker` names the service an account belongs to, so that accounts of one
-service stand together. What [DeepSeek](https://api-docs.deepseek.com/api/get-user-balance/) and
-[OpenRouter](https://openrouter.ai/docs/api/api-reference/credits/get-remaining-credits) answer to a question for the balance is understood as
-it is: a script that asks them every now and then and saves the answer is enough. The key stays with that script; Nacho Smooth has no place for one,
-and it does not belong into an address either. What `agy usage --json` of Antigravity prints is understood in the same way. Nacho Smooth does not start
-that one, because Google does not want other programs to.
+`currency` can be a three-letter code or a word like `credits`. `maker` tags the provider so accounts from the same service group together. Balance responses from [DeepSeek](https://api-docs.deepseek.com/api/get-user-balance/) and [OpenRouter](https://openrouter.ai/docs/api/api-reference/credits/get-remaining-credits) are parsed directly as returned: a small script that fetches and saves their JSON periodically is all you need. Your API key stays inside your script—Nacho Smooth has no field for API keys, and you should never put one in a URL either. Output from Antigravity's `agy usage --json` is supported in the same way; Nacho Smooth does not invoke it automatically because Google restricts third-party programs from launching it.
 
 ## Known limits
 
-- Virtual desktops stay with Windows. The island for them and the row below Win+Tab press its shortcuts, which does nothing while a program that runs as
-  administrator is in front. A window cannot be dragged to another desktop there yet, and three fingers on a touchpad still open the view of Windows.
-- Night light has no public interface. Its tile switches it as long as Windows writes it down the way it does today, and
-  otherwise opens the page Windows has for it. Casting has none either, so that tile always opens the page.
-- While a program that runs as administrator is in front, Windows keeps its keys from normal programs, and some games do the same. The Start
-  menu of Windows may be seen there for a moment before the one of Nacho Smooth takes its place, and Alt+Tab is the one of Windows.
-- Some parts have only been tested with made-up data, because the computer they were written on does not have the hardware:
-  battery, laptop brightness, joining a Wi-Fi network.
-- Touch screens have been tried on one computer only. Not tried at all: input method editors, games in exclusive full screen.
+- Virtual desktops remain managed by Windows. Both the desktop island and the Win+Tab strip send Windows' built-in shortcuts, which Windows ignores while an elevated (administrator) window is focused. Dragging a window onto another desktop is not supported yet, and three-finger touchpad swipes still open Windows' native view.
+- Night light has no public Windows API. Its tile toggles it directly while Windows stores the setting in its current format, and falls back to opening the Windows settings page otherwise. Casting has no public API either, so that tile always opens Windows settings.
+- While an elevated window is in the foreground, Windows blocks normal programs from intercepting keys, and certain games behave similarly. In those cases, the Windows Start menu may briefly flash before Nacho Smooth replaces it, and Alt+Tab falls back to Windows.
+- A few hardware-dependent features have only been tested against simulated data because the development machine lacks that hardware: laptop battery, laptop brightness, and joining a Wi-Fi network.
+- Touchscreens have only been tested on a single machine. Not tested yet: input method editors (IMEs) and exclusive full-screen games.
 
 ## The code
 
 | | |
 |---|---|
-| [`crates/motion`](crates/motion) | springs that can be interrupted at any moment |
-| [`crates/shapes`](crates/shapes) | colours, palettes from a wallpaper, rectangles |
-| [`crates/compose`](crates/compose) | glass, shadows, text and springs on the Windows compositor |
-| [`crates/core`](crates/core) | everything decided without asking Windows; fully unit-tested |
-| [`crates/platform`](crates/platform) | windows, sound, media, notifications, network, taskbar |
-| [`crates/shell`](crates/shell) | the program |
+| [`crates/motion`](crates/motion) | Springs that can be interrupted at any point |
+| [`crates/shapes`](crates/shapes) | Colours, wallpaper palette extraction, and geometry |
+| [`crates/compose`](crates/compose) | Glass, shadows, text, and springs on the Windows compositor |
+| [`crates/core`](crates/core) | Platform-independent logic, fully unit-tested |
+| [`crates/platform`](crates/platform) | Windows, audio, media, notifications, networking, and taskbar integration |
+| [`crates/shell`](crates/shell) | The main shell executable |
 
-[docs/DESIGN.md](docs/DESIGN.md) explains how it works and why. [CONTRIBUTING.md](CONTRIBUTING.md) says how to change it.
-The film and the banner above are code too: see [`film`](film).
+See [docs/DESIGN.md](docs/DESIGN.md) for architecture and design rationale, and [CONTRIBUTING.md](CONTRIBUTING.md) if you want to make changes. Even the demo video and banner above are generated from code—see [`film`](film).
 
 ## Original Work & Attribution
 
-Nacho Smooth is a fork of **Smooth**, originally written by **fursonek** ([https://github.com/fursonek/smooth](https://github.com/fursonek/smooth)), forked from baseline **v0.7.1** under **GPL-3.0-only** ([LICENSE](LICENSE)). Modifications in this fork are maintained by **Nacho**.
+Nacho Smooth is a fork of **Smooth**, originally written by **fursonek** ([https://github.com/fursonek/smooth](https://github.com/fursonek/smooth)), forked from baseline **v0.7.1** under **GPL-3.0-only** ([LICENSE](LICENSE)). Modifications in this fork are maintained by **Nacho** and began on **2026-12-30**.
 
 ## Licence
 
-The program is free software under the [GNU GPL, version 3](LICENSE) (`GPL-3.0-only`). `motion`, `shapes` and `compose` can be used in anything, under
-MIT or Apache 2.0. Weather data by [Open-Meteo](https://open-meteo.com), CC BY 4.0.
+Nacho Smooth is free software under the [GNU GPL, version 3](LICENSE) (`GPL-3.0-only`). `motion`, `shapes`, and `compose` are dual-licensed under MIT or Apache 2.0 for standalone reuse. Weather data comes from [Open-Meteo](https://open-meteo.com) under CC BY 4.0.
 
-Nacho Smooth is an independent fork, not affiliated with or endorsed by fursonek (the original author of Smooth) or Microsoft. Windows is a trademark of Microsoft.
+Nacho Smooth is an independent fork and is not affiliated with or endorsed by fursonek (the original author of Smooth) or Microsoft. Windows is a trademark of Microsoft.

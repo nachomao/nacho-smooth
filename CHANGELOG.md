@@ -4,6 +4,8 @@ What is under a version here becomes the text of its release. Historical entries
 
 ## Unreleased (2026-12-30)
 
+> 中文说明：本分支自 Smooth v0.7.1（GPL-3.0-only）独立维护并更名为 Nacho Smooth，补充了原作署名与简体中文文档，支持首次启动自动复制旧版配置，更新检查与发布均指向 `nachomao/nacho-smooth` 的 GitHub Releases。
+
 ### Changed
 
 - Rebranded this fork as **Nacho Smooth** (binary `nacho-smooth.exe`, workspace crates `nacho-smooth-*`, install directory `%LOCALAPPDATA%\Programs\Nacho Smooth`, data directory `%LOCALAPPDATA%\Nacho Smooth`, autostart value `Nacho Smooth`).
